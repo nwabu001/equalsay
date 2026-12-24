@@ -11,10 +11,12 @@ const env = practice
     }
   : process.env
 
-const commands = [...(practice ? [['tsx', 'test/mock/serve.ts']] : []), ['tsx', 'watch', 'server/index.ts'], ['vite']]
-const children = commands.map(([bin, ...args]) =>
-  spawn(`node_modules/.bin/${bin}`, args, { stdio: 'inherit', env, shell: process.platform === 'win32' }),
-)
+const TSX = 'node_modules/tsx/dist/cli.mjs'
+const VITE = 'node_modules/vite/bin/vite.js'
+const commands = [...(practice ? [[TSX, 'test/mock/serve.ts']] : []), [TSX, 'watch', 'server/index.ts'], [VITE]]
+// Run through Node itself, with no shell, so it starts and stops the same way on Windows, Mac and Linux.
+// They get no keyboard input: on Windows, sharing one input pipe between them can freeze both at the start.
+const children = commands.map((args) => spawn(process.execPath, args, { stdio: ['ignore', 'inherit', 'inherit'], env }))
 const stop = () => children.forEach((child) => child.kill())
 process.on('SIGINT', stop)
 process.on('SIGTERM', stop)
