@@ -1,6 +1,8 @@
 # Test results, Dec 24, 2026
 
-Run in the build environment (Linux, Node 22.24, Chromium 158) against the practice Sign-Speak API in `test/mock`, which follows the public docs. The real API, a real phone and a real signer were not available there. Those checks are L1 to L12 in `HANDOVER.md`.
+Run in the build environment (Linux, Node 22.24, Chromium 158) against the practice Sign-Speak API in `test/mock`, which follows the public docs. The real API, a real phone and a real signer were not available there.
+
+**Checked later against the real API, Dec 25 (Windows 11, Node 26.9, Chrome):** `npm run doctor` answers on every line, the sample interview is built and read correctly apart from one fingerspelled name, a recording made in Chrome is accepted and read, English appears while signing, and the voice stays within a tenth of a second of the signing. The camera was a file of Sign-Speak's avatar signing. A real phone and a real signer are still to be tested.
 
 | Suite                                   | Result        | Command                                          |
 | --------------------------------------- | ------------- | ------------------------------------------------ |
