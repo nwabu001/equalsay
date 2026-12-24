@@ -221,7 +221,10 @@ describe('a hiring team starts the interview', () => {
       async () => (await service.call('POST', '/api/asl', { ...reply.message, signer: 'default-female' })).body,
       (value) => value.status === 'ready',
     )
-    expect((await service.call('GET', video.videoUrl)).status).toBe(200)
+    const clip = await service.call('GET', video.videoUrl)
+    expect(clip.status).toBe(200)
+    // Browsers refuse a clip that is not labelled as a video, because the site sends `nosniff`.
+    expect(clip.headers.get('content-type')).toBe('video/mp4')
   })
 
   it('never shows the hiring team’s scores to the candidate, even on the link the candidate holds', async () => {
@@ -365,6 +368,21 @@ describe('the sample interview', () => {
     expect(
       (await service.call('PUT', `${url}/scores/${review.interview.questions[0].id}`, { score: 1, note: '' })).status,
     ).toBe(403)
+  })
+
+  it('is made on the next start when the first try failed', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {})
+    service.mock.fail('POST /sign/generations', 402, 'insufficient_credits', 100)
+    await service.samples.ensure()
+    expect(await service.samples.finishedResponseId()).toBeNull()
+
+    await until(
+      () => service.db.query(`select key from asl_videos where status in ('queued', 'making')`),
+      (open) => open.length === 0,
+    )
+    service.mock.failures.length = 0
+    await service.samples.ensure()
+    expect(await service.samples.finishedResponseId()).not.toBeNull()
   })
 
   it('lets a visitor without a camera answer with the sample clip', async () => {

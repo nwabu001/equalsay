@@ -65,10 +65,10 @@ export class Samples {
   }
 
   private async build(): Promise<void> {
-    for (const text of Object.values(UI_TEXT)) await this.asl.request(text, QUESTION_SIGNER)
+    for (const text of Object.values(UI_TEXT)) await this.want(text, QUESTION_SIGNER)
     for (const entry of SAMPLE_INTERVIEW.answers) {
-      await this.asl.request(entry.question, QUESTION_SIGNER)
-      await this.asl.request(entry.answer, SAMPLE_SIGNER)
+      await this.want(entry.question, QUESTION_SIGNER)
+      await this.want(entry.answer, SAMPLE_SIGNER)
     }
     if (await this.finishedResponseId()) return
 
@@ -93,6 +93,12 @@ export class Samples {
       [SETTING, responseId],
     )
     console.log('sample interview ready')
+  }
+
+  /** Asks for a video, and gives one that failed before the last restart another chance. */
+  private async want(text: string, signer: typeof QUESTION_SIGNER | typeof SAMPLE_SIGNER): Promise<void> {
+    await this.asl.retry(text, signer)
+    await this.asl.request(text, signer)
   }
 
   /**
