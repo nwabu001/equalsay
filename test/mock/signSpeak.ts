@@ -48,7 +48,7 @@ export class MockSignSpeak {
   /** Every request, for tests to inspect. */
   readonly calls: Array<{ method: string; path: string; body?: unknown; headers: Record<string, string> }> = []
   /** Queue an error for the next matching request, for example `fail('POST /files', 503, 'overloaded')`. */
-  private readonly failures: Array<{ match: string; status: number; code: string }> = []
+  readonly failures: Array<{ match: string; status: number; code: string }> = []
   /** Text the next camera videos will be read as. */
   readonly nextReadings: string[][] = []
   readonly files = new Map<string, { bytes: Uint8Array; polls: number; reject: boolean }>()
@@ -81,7 +81,9 @@ export class MockSignSpeak {
       const clip = CLIPS[String(job.body.avatar)] ?? CLIPS['default-female']!
       const text = (job.body.input as { text: string }).text
       // The script travels in a spare MP4 box at the end, so the practice model can "read" it back.
-      return c.body(new Uint8Array(Buffer.concat([clip, freeBox(MARK + text)])), 200, { 'Content-Type': 'video/mp4' })
+      // The real storage labels its MP4 files this way.
+      const headers = { 'Content-Type': 'binary/octet-stream' }
+      return c.body(new Uint8Array(Buffer.concat([clip, freeBox(MARK + text)])), 200, headers)
     })
 
     app.use('/v1/*', async (c, next) => {
