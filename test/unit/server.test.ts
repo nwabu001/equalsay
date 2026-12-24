@@ -1,10 +1,15 @@
+import { execFileSync, spawnSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { createServer, type RequestListener } from 'node:http'
 import type { AddressInfo } from 'node:net'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import { parseRange } from '../../server/app.ts'
 import { loadConfig } from '../../server/config.ts'
 import { Links } from '../../server/links.ts'
 import { Runner } from '../../server/runner.ts'
+import { shrinkVideo } from '../../server/shrink.ts'
 import { SignSpeak } from '../../server/signspeak.ts'
 import { buildHint } from '../../server/takes.ts'
 
@@ -79,6 +84,33 @@ it('gives the model the names it is likely to meet', () => {
   expect(buildHint({ candidate_name: 'Nia', company: 'Harbor', role: 'Lead', spelled_words: '' })).toBe(
     'Topic: job interview for Lead. Names and words: Nia, Harbor',
   )
+})
+
+describe('making signing videos lighter', () => {
+  it('leaves a small clip alone, and keeps the original when it cannot convert', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const small = new Uint8Array(10)
+    const big = new Uint8Array(1_000_001)
+    expect(await shrinkVideo(small)).toBe(small)
+    expect(await shrinkVideo(big, 'no-such-program')).toBe(big)
+    vi.restoreAllMocks()
+  })
+
+  it.skipIf(spawnSync('ffmpeg', ['-version']).status !== 0)('turns 4:4:4 video into the kind phones play', async () => {
+    const folder = mkdtempSync(path.join(tmpdir(), 'equalsay-test-'))
+    const file = path.join(folder, 'avatar.mp4')
+    const noise = ['-f', 'lavfi', '-i', 'testsrc=size=720x512:rate=40:duration=2,noise=alls=30:allf=t']
+    execFileSync('ffmpeg', ['-v', 'error', ...noise, '-c:v', 'libx264', '-crf', '10', '-pix_fmt', 'yuv444p', file])
+    const original = new Uint8Array(readFileSync(file))
+    rmSync(folder, { recursive: true })
+
+    // The byte after `avcC` and its version is the H.264 profile: 244 is 4:4:4, 100 is the ordinary High one.
+    const profile = (video: Uint8Array) => video[Buffer.from(video).indexOf('avcC') + 5]
+    expect(profile(original)).toBe(244)
+    const light = await shrinkVideo(original)
+    expect(profile(light)).toBe(100)
+    expect(light.byteLength).toBeLessThan(original.byteLength / 2)
+  })
 })
 
 describe('slow connections', () => {

@@ -5,6 +5,7 @@ import type { Config } from './config.ts'
 import type { Database } from './db.ts'
 import type { MediaStore } from './media.ts'
 import { backoffSeconds, inBatches, Runner } from './runner.ts'
+import { shrinkVideo } from './shrink.ts'
 import { type SignSpeak, SignSpeakError } from './signspeak.ts'
 
 const MAX_TRIES = 5
@@ -129,7 +130,7 @@ export class AslVideos {
     if (job.status === 'queued' || job.status === 'in_progress') return
     if (job.status !== 'completed' || !job.output) return this.fail(video, job.error?.code ?? 'generation_failed')
     const file = await this.api.download(job.output.url)
-    const mediaId = await this.media.save(file.bytes, file.mime)
+    const mediaId = await this.media.save(await shrinkVideo(file.bytes), file.mime)
     await this.db.query(`update asl_videos set status = 'ready', media_id = $2 where key = $1`, [video.key, mediaId])
     await this.budget.spend(job.usage?.input_seconds ?? job.output.duration_sec ?? estimateSeconds(video.text))
   }
