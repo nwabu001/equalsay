@@ -61,6 +61,7 @@ shared/   Types, sentence joining and the word marking used by both sides.
 test/     unit, integration (real app and database, practice API) and browser (real Chromium with a camera file).
 ```
 
+- **Signing videos:** the API sends H.264 4:4:4 at about 14 Mbit/s, which many phones cannot play. If `ffmpeg` is installed, the server converts each clip to ordinary H.264, about 25 times smaller. Without it, the original is kept.
 - **Storage:** any Postgres through `DATABASE_URL`. Without one, an embedded Postgres keeps data in `.data`.
 - **No accounts:** each person holds a private link, signed for one purpose. The link a candidate holds never shows the hiring team's scores.
 - **Privacy:** answers are deleted after 30 days, or when the candidate presses delete.
