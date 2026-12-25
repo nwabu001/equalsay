@@ -25,7 +25,10 @@ export function hourlyLimit(max: number, now: () => number = Date.now): Middlewa
 }
 
 function visitorKey(c: Context): string {
+  // Our Cloudflare front door (deploy/pages) names the visitor. A made-up value only escapes this limit:
+  // the daily limit in budget.ts still holds.
+  const named = c.req.header('x-visitor-address')?.trim().slice(0, 64)
   const forwarded = c.req.header('x-forwarded-for')?.split(',')[0]?.trim()
   const socket = (c.env as { incoming?: { socket?: { remoteAddress?: string } } } | undefined)?.incoming?.socket
-  return forwarded || socket?.remoteAddress || 'local'
+  return named || forwarded || socket?.remoteAddress || 'local'
 }

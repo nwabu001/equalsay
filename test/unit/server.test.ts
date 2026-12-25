@@ -4,9 +4,11 @@ import { createServer, type RequestListener } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import { Hono } from 'hono'
 import { describe, expect, it, vi } from 'vitest'
 import { parseRange } from '../../server/app.ts'
 import { loadConfig } from '../../server/config.ts'
+import { hourlyLimit } from '../../server/limits.ts'
 import { Links } from '../../server/links.ts'
 import { Runner } from '../../server/runner.ts'
 import { shrinkVideo } from '../../server/shrink.ts'
@@ -157,4 +159,15 @@ describe('slow connections', () => {
         await expect(api.uploadFile(new Uint8Array(20_000), 'video/mp4')).resolves.toMatchObject({ id: 'file_1' })
       },
     ))
+})
+
+describe('the hourly limit', () => {
+  it('counts people behind the Cloudflare front door one by one', async () => {
+    const app = new Hono().use(hourlyLimit(1)).get('/', (c) => c.text('ok'))
+    const visit = async (visitor: string) =>
+      (await app.request('/', { headers: { 'x-visitor-address': visitor, 'x-forwarded-for': '10.0.0.1' } })).status
+    expect(await visit('197.210.1.1')).toBe(200)
+    expect(await visit('197.210.1.2')).toBe(200)
+    expect(await visit('197.210.1.1')).toBe(429)
+  })
 })
