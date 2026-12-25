@@ -27,6 +27,13 @@ async function open(width: number, height: number): Promise<Page> {
   return page
 }
 
+/** Takes a picture once the first video on the page shows something. */
+async function picture(page: Page, name: string): Promise<void> {
+  await page.waitForFunction(() => (document.querySelector('video')?.readyState ?? 0) >= 2)
+  await page.waitForTimeout(500)
+  await page.screenshot({ path: `${pictures}/${name}.png`, fullPage: true })
+}
+
 async function demo(run: number): Promise<void> {
   const page = await open(1440, 900)
   const startedAt = Date.now()
@@ -40,7 +47,7 @@ async function demo(run: number): Promise<void> {
     const sentAt = Date.now()
     await page.getByRole('heading', { name: 'Does the English say what you signed?' }).waitFor()
     reading.push((Date.now() - sentAt) / 1000)
-    if (run === 1 && reading.length === 2) await page.screenshot({ path: `${pictures}/check.png`, fullPage: true })
+    if (run === 1 && reading.length === 2) await picture(page, 'check')
     // "Approve all" shows when there is more than one sentence left.
     await page
       .getByRole('button', { name: /^Approve( all)?$/ })
@@ -52,7 +59,7 @@ async function demo(run: number): Promise<void> {
   await page.getByRole('button', { name: /^Send to/ }).click()
   await page.getByRole('link', { name: 'See what they see' }).click()
   await page.getByRole('button', { name: 'Voice' }).waitFor()
-  if (run === 1) await page.screenshot({ path: `${pictures}/review.png`, fullPage: true })
+  if (run === 1) await picture(page, 'review')
   const total = ((Date.now() - startedAt) / 1000).toFixed(0)
   console.log(
     `run ${run}: first screen ${(load / 1000).toFixed(1)} s, reading ${reading.map((time) => `${time.toFixed(0)} s`).join(', ')}, whole path ${total} s`,
@@ -75,7 +82,7 @@ for (const [name, width, height] of [
   const page = await open(width, height)
   await page.goto(origin)
   await page.locator('.hero-check').waitFor()
-  await page.screenshot({ path: `${pictures}/${name}.png`, fullPage: true })
+  await picture(page, name)
 }
 console.log(complaints.length ? `Browser errors:\n${complaints.join('\n')}` : 'No browser errors.')
 console.log(`Pictures are in ${pictures}`)
