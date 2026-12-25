@@ -35,7 +35,7 @@ https://equalsay.onrender.com
 No sign-up. Press "Try a sample interview". With no camera, press "Use a sample answer": Sign-Speak's avatar signs it and IRIS 5 reads it live. "See a finished interview" shows the hiring team's side.
 
 **Demo video**
-[ your YouTube address ]
+https://youtu.be/BiwjT872NM0
 
 **How does it use the Sign-Speak API and IRIS 5?**
 EqualSay does not work without it.

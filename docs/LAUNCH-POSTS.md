@@ -15,7 +15,7 @@ Try it, no camera needed: https://equalsay.onrender.com
 1. The check is the point. Each sentence plays your own signing, then shows the English signed back to you. If "14" should be "40", you sign that one sentence again.
 2. The hiring team gets your signing, your approved English, and a voice you chose. People score it. No computer does.
 3. The employer does not have to sign up. Paste their questions, answer in ASL, send your link.
-4. Built on @SignSpeak's IRIS 5 for their hackathon. Video: [ YouTube ]. Code: https://github.com/nwabu001/equalsay. If you sign and something here is wrong, please tell me.
+4. Built on @SignSpeak's IRIS 5 for their hackathon. Video: https://youtu.be/BiwjT872NM0. Code: https://github.com/nwabu001/equalsay. If you sign and something here is wrong, please tell me.
 
 Check the handle on X before you post, and take it out if you cannot find the official account.
 

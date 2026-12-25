@@ -36,7 +36,4 @@ The limit is 3 minutes, on YouTube or Vimeo, public or unlisted. There is no mus
 | 2:11 | Sign-Speak API card                                        | It all runs on the Sign-Speak API. Glance and Glimpse show English live. Gaze reads the answers. And SLG 3 signs the questions, the read-back, and the replies.                   |
 | 2:24 | End card and address                                       | EqualSay. You sign it. You approve it. Then they read it.                                                                                                                         |
 
-**After you upload**
-
-1. Open the link in a private window, on your phone. Check that it plays and the captions show.
-2. Put the address in `docs/ENTRY.md` and `docs/LAUNCH-POSTS.md`.
+**Where it is:** https://youtu.be/BiwjT872NM0 (unlisted)
