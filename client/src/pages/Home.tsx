@@ -1,5 +1,5 @@
 import { ArrowRight, Check } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import type { ReviewState } from '../../../shared/types.ts'
 import { AnswerPlayer } from '../components/AnswerPlayer.tsx'
 import { GuideInAsl } from '../components/AslPanel.tsx'
@@ -135,6 +135,14 @@ export function HomePage() {
   )
 }
 
+/** About as long as the real sample, so the page does not jump when the sample arrives. */
+const STAND_IN = [
+  'Last year many customers did not get their refunds.',
+  'I made a list and found that forty orders had the same mistake.',
+  'I showed my manager, and he fixed it within two days.',
+  'After that, refunds were not late again.',
+]
+
 /** Shows the real product: the sample interview playing with its approved English. */
 function HeroSample({ path }: { path: string | null }) {
   const [review, setReview] = useState<ReviewState | null>(null)
@@ -156,6 +164,14 @@ function HeroSample({ path }: { path: string | null }) {
     return (
       <div className="hero-sample still" aria-hidden="true">
         <LogoMark size={132} />
+        <div className="answer-player compact">
+          <div className="screen" />
+        </div>
+        <SampleWords question="Tell us about a problem you solved at work. What did you do?">
+          {STAND_IN.map((line) => (
+            <SampleLine key={line}>{line}</SampleLine>
+          ))}
+        </SampleWords>
       </div>
     )
   }
@@ -170,18 +186,32 @@ function HeroSample({ path }: { path: string | null }) {
         compact
         onSentence={setCurrent}
       />
-      <div className="hero-check">
-        <p className="hero-question">{question?.prompt.text}</p>
-        <ul>
-          {take.sentences.map((sentence) => (
-            <li key={sentence.id} className={sentence.id === current ? 'current' : ''}>
-              <Check size={18} aria-hidden="true" />
-              <span>{sentence.english.text}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="hint">Sample. The signer is Sign-Speak’s avatar, and the English was read from its signing.</p>
-      </div>
+      <SampleWords question={question?.prompt.text}>
+        {take.sentences.map((sentence) => (
+          <SampleLine key={sentence.id} current={sentence.id === current}>
+            {sentence.english.text}
+          </SampleLine>
+        ))}
+      </SampleWords>
     </div>
+  )
+}
+
+function SampleWords({ question, children }: { question: string | undefined; children: ReactNode }) {
+  return (
+    <div className="hero-check">
+      <p className="hero-question">{question}</p>
+      <ul>{children}</ul>
+      <p className="hint">Sample. The signer is Sign-Speak’s avatar, and the English was read from its signing.</p>
+    </div>
+  )
+}
+
+function SampleLine({ current = false, children }: { current?: boolean; children: ReactNode }) {
+  return (
+    <li className={current ? 'current' : ''}>
+      <Check size={18} aria-hidden="true" />
+      <span>{children}</span>
+    </li>
   )
 }

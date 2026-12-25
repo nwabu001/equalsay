@@ -323,6 +323,9 @@ button {
   background: var(--navy);
   color: #fff;
 }
+.asl-button.waiting {
+  visibility: hidden;
+}
 .asl-button svg {
   color: var(--yellow);
 }
@@ -501,6 +504,10 @@ summary {
   gap: var(--s3);
   padding: var(--s5) 0;
 }
+/* Keeps the footer from jumping when the page arrives. */
+main:has(> .working) {
+  min-height: 100vh;
+}
 .working svg {
   flex: none;
   color: var(--teal);
@@ -545,9 +552,16 @@ summary {
   color: #fff;
 }
 .hero-sample.still {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3.4;
+  position: relative;
+}
+.hero-sample.still > svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: auto;
+}
+.hero-sample.still .hero-check {
+  visibility: hidden;
 }
 .hero-check {
   padding: var(--s4) var(--s5) var(--s5);

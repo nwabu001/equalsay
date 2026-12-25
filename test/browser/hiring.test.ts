@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, expect, it } from 'vitest'
-import { capture, type OpenApp, openApp, PHONE } from './launch.ts'
+import { capture, type OpenApp, openApp, LAPTOP, PHONE } from './launch.ts'
 import { approveAll } from './steps.ts'
 
 let app: OpenApp
@@ -85,6 +85,50 @@ it('opens the finished sample from the start page', async () => {
   await page.getByText('4. Strong example').click()
   await page.getByText('Scores and notes stay in this browser.').waitFor()
   await capture(page, 'laptop-sample-review')
+})
+
+it.each([
+  ['laptop', LAPTOP],
+  ['phone', PHONE],
+])('does not jump while it loads on a %s', async (device, size) => {
+  const { sampleReviewPath } = (await (await fetch(`${app.origin}/api/config`)).json()) as { sampleReviewPath: string }
+  for (const [address, arrived] of [
+    ['/', '.hero-check'],
+    [sampleReviewPath, '.review-answer'],
+  ] as const) {
+    const page = await app.page(size)
+    // Slow answers from the server, so there is time to see the loading screen.
+    await page.route(/\/api\/(config|review)/, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 400))
+      const answer = await route.fetch()
+      // The practice bar is not on the real site.
+      const text = (await answer.body()).toString().replace('"api":"practice"', '"api":"live"')
+      await route.fulfill({ response: answer, body: text })
+    })
+    await page.goto(app.origin + address)
+    await page.locator('.hero-sample.still, .working').first().waitFor()
+    await page.locator(arrived).waitFor()
+    await page.waitForTimeout(500)
+    const jumps = await page.evaluate(
+      () =>
+        new Promise<{ size: number; moved: string[] }[]>((resolve) => {
+          type Shift = PerformanceEntry & { value: number; sources: { node: Node | null }[] }
+          new PerformanceObserver((list) =>
+            resolve(
+              (list.getEntries() as Shift[]).map((shift) => ({
+                size: shift.value,
+                moved: shift.sources.map(({ node }) =>
+                  node instanceof Element ? node.outerHTML.slice(0, 80) : 'text',
+                ),
+              })),
+            ),
+          ).observe({ type: 'layout-shift', buffered: true })
+          setTimeout(() => resolve([]), 500)
+        }),
+    )
+    const total = jumps.reduce((sum, jump) => sum + jump.size, 0)
+    expect(total, `${address} on a ${device}: ${JSON.stringify(jumps)}`).toBeLessThan(0.05)
+  }
 })
 
 it('explains itself in ASL in a corner panel that closes with Escape', async () => {

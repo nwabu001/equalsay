@@ -61,12 +61,19 @@ export function AslButton({
   )
 }
 
-/** The same button for the app's own instructions. */
+/** The same button for the app's own instructions. It keeps its place while its text is on the way. */
 export function GuideInAsl({ guide, label }: { guide: UiTextKey; label: string }) {
   const value = useUiText(guide)
-  return value ? (
+  if (!value)
+    return (
+      <span className="asl-button waiting" aria-hidden="true">
+        <Hand size={17} />
+        <span>Watch this in ASL</span>
+      </span>
+    )
+  return (
     <AslButton value={value} label={label}>
       Watch this in ASL
     </AslButton>
-  ) : null
+  )
 }
