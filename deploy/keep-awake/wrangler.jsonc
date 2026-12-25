@@ -1,0 +1,9 @@
+{
+  "name": "equalsay-keep-awake",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  // It has no public address.
+  "workers_dev": false,
+  "preview_urls": false,
+  "workflows": [{ "name": "equalsay-keep-awake", "binding": "KEEP_AWAKE", "class_name": "KeepAwake" }],
+}

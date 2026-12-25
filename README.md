@@ -62,7 +62,7 @@ test/     unit, integration (real app and database, practice API) and browser (r
 ```
 
 - **Signing videos:** the API sends H.264 4:4:4 at about 14 Mbit/s, which many phones cannot play. If `ffmpeg` is installed, the server converts each clip to ordinary H.264, about 25 times smaller. Without it, the original is kept.
-- **Address:** the app runs on Render, but some mobile networks cannot reach `onrender.com`. So `equalsay.pages.dev` is a small Cloudflare Pages front door (`deploy/pages/_worker.js`) that passes every request to it.
+- **Address:** the app runs on Render, but some mobile networks cannot reach `onrender.com`. So `equalsay.pages.dev` is a small Cloudflare Pages front door (`deploy/pages/_worker.js`) that passes every request to it. A small Cloudflare Workflow (`deploy/keep-awake`) visits the app every 10 minutes until the results are out, because Render's free plan stops an app nobody is using.
 - **Storage:** any Postgres through `DATABASE_URL`. Without one, an embedded Postgres keeps data in `.data`.
 - **No accounts:** each person holds a private link, signed for one purpose. The link a candidate holds never shows the hiring team's scores.
 - **Privacy:** answers are deleted after 30 days, or when the candidate presses delete.
