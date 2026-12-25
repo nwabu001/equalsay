@@ -1,6 +1,6 @@
 # Entry text for the IRIS 5 Hackathon form
 
-Paste each part into the field with the same name. Fill the three blanks marked `[ ]`. An entry cannot be changed after you send it, so read it once more on the form.
+Paste each part into the field with the same name. Fill the blank marked `[ ]`. An entry cannot be changed after you send it, so read it once more on the form.
 
 **Project name**
 EqualSay
@@ -31,7 +31,7 @@ Deaf job seekers in the US who use ASL, and the hiring teams who want to intervi
 All of it. EqualSay was started and built during the hackathon, in December 2026.
 
 **Try it**
-[ your live address ]
+https://equalsay.onrender.com
 No sign-up. Press "Try a sample interview". With no camera, press "Use a sample answer": Sign-Speak's avatar signs it and IRIS 5 reads it live. "See a finished interview" shows the hiring team's side.
 
 **Demo video**
@@ -48,7 +48,7 @@ EqualSay does not work without it.
 - `/feedback` sends the signer's correction back, only if they agreed to share it. Uploads are deleted from Sign-Speak as soon as they are read.
 
 **Technical verification**
-Hosted demo at the address above, and the full source with tests: [ your GitHub address ]
+Hosted demo at the address above, and the full source with tests: https://github.com/nwabu001/equalsay
 
 **API ease of use, 1 to 5, and feedback**
 Give your own number after you have used the live API. These are the points that came up while building. Keep the ones you agree with.
