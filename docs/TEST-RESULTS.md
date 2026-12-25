@@ -33,6 +33,18 @@ Real Chromium records video from a camera file and makes a real WebRTC call to t
 
 These times come from the practice API. The real reading time depends on Sign-Speak: its docs give about 67 seconds for a 2-minute video with `iris.5.gaze`.
 
+## Demo path on the live site, three runs in a row
+
+`npm run live-check -- https://equalsay.onrender.com`, Dec 25, with the real Sign-Speak API. No browser errors.
+
+| Run | First screen | Reading each answer | Whole path |
+| --- | ------------ | ------------------- | ---------- |
+| 1   | 2.2 s        | 31 s, 35 s, 33 s    | 112 s      |
+| 2   | 2.3 s        | 32 s, 32 s, 32 s    | 106 s      |
+| 3   | 2.5 s        | 31 s, 33 s, 26 s    | 103 s      |
+
+The pictures in `docs/screens` were taken on the live site the same day. The candidate's camera was a file of Sign-Speak's avatar signing. In `sent.png` part of the link is covered. In `phone-camera-blocked.png` the browser was told to refuse the camera.
+
 ## Also checked by hand
 
 - The server was stopped while it was making the sample interview, then started again. It finished the work.
