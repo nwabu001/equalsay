@@ -4,20 +4,23 @@ Attach a 20 to 40 second clip with captions: the check screen, the read-back, th
 
 ## X, first post
 
-A recorded job interview asks you to speak. If you sign, it hears nothing.
+Recorded job interviews ask you to talk to a camera. If you sign, they hear nothing.
 
-EqualSay lets you answer in ASL. You check every English sentence before the hiring team reads it.
+I built EqualSay. You answer in ASL, and approve every English sentence before the hiring team reads it.
 
 Try it, no camera needed: https://equalsay.pages.dev
 
-## X, thread
+Built with IRIS 5 by @Sign_Speak_
 
-1. The check is the point. Each sentence plays your own signing, then shows the English signed back to you. If "14" should be "40", you sign that one sentence again.
-2. The hiring team gets your signing, your approved English, and a voice you chose. People score it. No computer does.
-3. The employer does not have to sign up. Paste their questions, answer in ASL, send your link.
-4. Built on @SignSpeak's IRIS 5 for their hackathon. Video: https://youtu.be/BiwjT872NM0. Code: https://github.com/nwabu001/equalsay. If you sign and something here is wrong, please tell me.
+## X, first reply
 
-Check the handle on X before you post, and take it out if you cannot find the official account.
+Here's the 2.5-minute demo: https://youtu.be/BiwjT872NM0
+
+Do you use ASL? Please try one question and tell me what I got wrong. The signer in the picture is Sign-Speak's avatar, not a real candidate.
+
+## X, image description
+
+EqualSay on a phone. The screen asks "Does the English say what you signed?" above a video of Sign-Speak's avatar signing. Below it is the sentence "My name is Mays", with an Approve button and a My signing button. Beside the phone: "Sign your answer. Approve the English."
 
 ## LinkedIn
 
