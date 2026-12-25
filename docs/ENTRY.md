@@ -31,7 +31,7 @@ Deaf job seekers in the US who use ASL, and the hiring teams who want to intervi
 All of it. EqualSay was started and built during the hackathon, in December 2026.
 
 **Try it**
-https://equalsay.onrender.com
+https://equalsay.pages.dev
 No sign-up. Press "Try a sample interview". With no camera, press "Use a sample answer": Sign-Speak's avatar signs it and IRIS 5 reads it live. "See a finished interview" shows the hiring team's side.
 
 **Demo video**

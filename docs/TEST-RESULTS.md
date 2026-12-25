@@ -43,6 +43,16 @@ These times come from the practice API. The real reading time depends on Sign-Sp
 | 2   | 2.3 s        | 32 s, 32 s, 32 s    | 106 s      |
 | 3   | 2.5 s        | 31 s, 33 s, 26 s    | 103 s      |
 
+The same path through the front door, `https://equalsay.pages.dev`, later that day. The three runs were side by side. No browser errors.
+
+| Run | First screen | Reading each answer | Whole path |
+| --- | ------------ | ------------------- | ---------- |
+| 1   | 2.7 s        | 37 s, 34 s, 32 s    | 119 s      |
+| 2   | 2.7 s        | 37 s, 33 s, 29 s    | 114 s      |
+| 3   | 2.7 s        | 35 s, 32 s, 32 s    | 113 s      |
+
+An upload, video seeking, deleting and the hourly limit per visitor were also checked there. The new address opened on a phone whose mobile network had timed out on `onrender.com`.
+
 The pictures in `docs/screens` were taken on the live site the same day. The candidate's camera was a file of Sign-Speak's avatar signing. In `sent.png` part of the link is covered. In `phone-camera-blocked.png` the browser was told to refuse the camera.
 
 ## Also checked by hand
