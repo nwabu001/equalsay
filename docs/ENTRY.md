@@ -1,6 +1,6 @@
 # Entry text for the IRIS 5 Hackathon form
 
-Paste each part into the field with the same name. Fill the blank marked `[ ]`. An entry cannot be changed after you send it, so read it once more on the form.
+Paste each part into the field with the same name. An entry cannot be changed after you send it, so read it once more on the form.
 
 **Project name**
 EqualSay
@@ -40,10 +40,10 @@ https://youtu.be/BiwjT872NM0
 **How does it use the Sign-Speak API and IRIS 5?**
 EqualSay does not work without it.
 
-- `iris.5.gaze` reads each recorded answer through `/files` and `/sign/translations`. We chose the most accurate long-form model because this is the English a person signs off on. A `hint` carries the names the candidate says they will fingerspell.
-- `iris.5.glance`, with `iris.5.glimpse` filling in, shows English while the person signs, over a WebRTC session in continuous mode. The browser only gets a one-minute client secret. If the preview fails, the recording carries on.
+- `iris.5.gaze` reads each recorded answer through `/files` and `/sign/translations`. It is the most accurate long-form model, and a person signs off on this English. A `hint` carries the names the candidate says they will fingerspell.
+- `iris.5.glance`, with `iris.5.glimpse` filling in, shows English while the person signs, over WebRTC in continuous mode. The browser only gets a one-minute client secret.
 - Timed segments are joined into sentences. That is what lets a signer jump to the exact moment they signed something, approve it, or sign only that sentence again.
-- `slg.3.md` signs the questions, the app's own instructions, every sentence that is read back, and the hiring team's replies. Each clip is made once and reused.
+- `slg.3.md` signs the questions, the app's own instructions, every sentence that is read back, and the hiring team's replies.
 - `/audio/speech` with timed segments makes one MP3 that lines up with the signing.
 - `/feedback` sends the signer's correction back, only if they agreed to share it. Uploads are deleted from Sign-Speak as soon as they are read.
 
