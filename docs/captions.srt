@@ -1,70 +1,151 @@
 1
-00:00:02,000 --> 00:00:09,500
+00:00:02,500 --> 00:00:05,330
 This is how many job interviews start now.
-You talk to a camera, and software writes down what it hears.
 
 2
-00:00:10,000 --> 00:00:14,500
-If you are Deaf and you sign, it hears nothing.
+00:00:05,340 --> 00:00:09,410
+You talk to a camera, and software writes down what it hears.
 
 3
-00:00:15,000 --> 00:00:21,500
-This is EqualSay.
-The recorded job interview you answer in ASL.
+00:00:09,550 --> 00:00:13,100
+If you are Deaf, and you sign, it hears nothing.
 
 4
-00:00:22,000 --> 00:00:31,500
-Every question is signed. I do not know ASL,
-so today the candidate is Sign-Speak's avatar.
+00:00:13,500 --> 00:00:17,670
+In the US, 72% of hearing adults have a job.
 
 5
-00:00:32,000 --> 00:00:41,500
-The answer goes to IRIS 5,
-which reads it like any other video.
+00:00:17,680 --> 00:00:20,250
+For Deaf adults, it is 55%.
 
 6
-00:00:42,000 --> 00:00:51,500
-Now the important part. Nobody has seen this English yet.
-The candidate checks it first, one sentence at a time.
+00:00:20,800 --> 00:00:22,270
+This is EqualSay.
 
 7
-00:00:52,000 --> 00:00:59,500
-This plays the exact moment they signed it.
+00:00:22,280 --> 00:00:25,920
+The recorded job interview you answer in ASL.
 
 8
-00:01:00,000 --> 00:01:09,500
-And this signs the English back,
-so they can see what the hiring team will read.
+00:00:26,900 --> 00:00:29,010
+It works with any invitation.
 
 9
-00:01:10,000 --> 00:01:23,500
-If a number is wrong, they sign that sentence again,
-or type it. Then they approve it.
+00:00:29,020 --> 00:00:33,800
+Paste the questions, answer in ASL, and send back a link.
 
 10
-00:01:24,000 --> 00:01:31,500
-Nothing is sent until every sentence is approved.
+00:00:33,810 --> 00:00:36,470
+No employer has to sign up first.
 
 11
-00:01:32,000 --> 00:01:45,500
-The hiring team sees the real signing, reads the approved
-English, and hears a voice the candidate chose.
+00:00:37,300 --> 00:00:39,060
+Every question is signed.
 
 12
-00:01:46,000 --> 00:01:55,500
-People give the score. No computer does.
-And the reply goes back in ASL.
+00:00:39,070 --> 00:00:44,080
+I do not know ASL, so today the candidate is Sign-Speak's avatar.
 
 13
-00:01:56,000 --> 00:02:07,500
-You do not have to wait for an employer. Paste the questions from
-any invitation, answer in ASL, and send them your link.
+00:00:48,100 --> 00:00:52,090
+While they sign, IRIS 5 shows rough English, live.
 
 14
-00:02:08,000 --> 00:02:19,500
-IRIS 5 Gaze reads the answers. Glance and Glimpse show English live.
-SLG 3 signs the questions, the read-back and the replies.
+00:00:55,000 --> 00:00:58,270
+When their hands rest, it stops by itself.
 
 15
-00:02:20,000 --> 00:02:29,500
-EqualSay. You sign it, you approve it, then they read it.
+00:00:58,600 --> 00:01:01,500
+Then IRIS 5 reads the whole answer.
+
+16
+00:01:02,800 --> 00:01:04,450
+Now, the important part.
+
+17
+00:01:04,460 --> 00:01:06,630
+Nobody has seen this English yet.
+
+18
+00:01:06,640 --> 00:01:09,990
+The candidate checks it first, one sentence at a time.
+
+19
+00:01:10,000 --> 00:01:12,590
+This plays the exact moment they signed it.
+
+20
+00:01:15,050 --> 00:01:19,600
+And this signs the English back, so they can see what the hiring team will read.
+
+21
+00:01:21,467 --> 00:01:24,227
+In the next answer, a number went missing.
+
+22
+00:01:24,237 --> 00:01:26,357
+It should say forty orders.
+
+23
+00:01:26,367 --> 00:01:29,127
+They can sign it again, or just type it.
+
+24
+00:01:32,767 --> 00:01:34,227
+Then they approve it.
+
+25
+00:01:35,367 --> 00:01:38,637
+Nothing is sent until every sentence is approved.
+
+26
+00:01:42,767 --> 00:01:49,177
+The hiring team sees the real signing, reads the approved English, and hears a voice the candidate chose.
+
+27
+00:01:50,267 --> 00:01:51,857
+Chosen voice: “My name is Maya.”
+
+28
+00:01:51,867 --> 00:01:54,307
+Chosen voice: “I’ve been working in customer support for six years.”
+
+29
+00:01:54,317 --> 00:01:58,117
+Chosen voice: “I like to fix problems and stay calm when people are upset.”
+
+30
+00:01:58,467 --> 00:02:01,287
+People give the score. No computer does.
+
+31
+00:02:05,567 --> 00:02:08,087
+And the reply goes back in ASL.
+
+32
+00:02:11,667 --> 00:02:14,447
+It all runs on the Sign-Speak API.
+
+33
+00:02:14,457 --> 00:02:16,917
+Glance and Glimpse show English live.
+
+34
+00:02:16,927 --> 00:02:18,667
+Gaze reads the answers.
+
+35
+00:02:18,677 --> 00:02:23,667
+And SLG 3 signs the questions, the read-back, and the replies.
+
+36
+00:02:25,067 --> 00:02:26,127
+EqualSay.
+
+37
+00:02:26,137 --> 00:02:27,887
+You sign it. You approve it.
+
+38
+00:02:27,897 --> 00:02:29,317
+Then they read it.
