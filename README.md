@@ -4,7 +4,7 @@
 
 ![A candidate checks the English next to their own signing](docs/screens/check.png)
 
-**Live:** _add your address here after you deploy_ · Built for the Sign-Speak IRIS 5 Hackathon, December 2026
+**Live:** https://equalsay.onrender.com · Built for the Sign-Speak IRIS 5 Hackathon, December 2026
 
 ## The problem
 
